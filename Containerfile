@@ -38,15 +38,9 @@ COPY --from=docker.io/nostale3210/hald-utils:latest /app/move-mount /usr/bin/mov
 COPY --from=docker.io/nostale3210/hald-utils:latest /app/boot/90hald /usr/lib/dracut/modules.d/90hald
 COPY --from=docker.io/nostale3210/hald-utils:latest /app/boot/hald-boot.service /usr/lib/systemd/system/hald-boot.service
 COPY --from=docker.io/nostale3210/hald-utils:latest /app/boot/hald-boot.sh /usr/libexec/hald-boot.sh
-COPY --from=docker.io/nostale3210/hald-utils:latest /app/tools/librarizer .
 COPY --from=docker.io/nostale3210/hald-utils:latest /app/tools/dep_check .
 
 RUN chmod +x /usr/libexec/hald-boot.sh
-
-RUN mandb && bash librarizer && \
-    sed "/# Dependencies/r drc_libs" /usr/lib/dracut/modules.d/90hald/module-setup.sh && \
-    sed -i "/# Dependencies/r drc_libs" /usr/lib/dracut/modules.d/90hald/module-setup.sh && \
-    rm -f librarizer drc_libs
 
 RUN bash dep_check && \
     rm -f dep_check
